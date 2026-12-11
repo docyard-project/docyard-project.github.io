@@ -1,0 +1,76 @@
+---
+title: Cross-References
+description: Numbered figures, tables, and equations with Quarto labels.
+navigation:
+  icon: i-lucide-hash
+---
+
+Label figures, tables, and equations with Quarto `{#prefix-id}` labels,
+then reference them with `@prefix-id`
+from the same page or from other pages.
+Numbering is per page and per kind.
+
+## Figures
+
+Label an image by appending `{#fig-id}`:
+
+```markdown
+![The docyard pipeline](/diagram.svg){#fig-pipeline}
+```
+
+![The Docyard pipeline](/diagram.svg){#fig-pipeline}
+
+Reference it as `@fig-pipeline`: see @fig-pipeline.
+The reference renders the figure's number
+and links to its anchor,
+from other pages too,
+as on the [authoring overview](/docs/authoring).
+
+## Tables
+
+Give a Markdown table a caption line starting with `:` and a `{#tbl-id}` label:
+
+```markdown
+| Solver  | Complexity   |
+| ------- | ------------ |
+| Hungarian | O(n³)      |
+| Auction | O(n² log n)  |
+
+: Assignment solvers {#tbl-solvers}
+```
+
+| Solver    | Complexity  |
+| --------- | ----------- |
+| Hungarian | O(n³)       |
+| Auction   | O(n² log n) |
+
+: Assignment solvers {#tbl-solvers}
+
+Reference it as `@tbl-solvers`: @tbl-solvers compares the solvers.
+
+## Equations and math
+
+Inline math uses `$…$` ($e^{i\pi} + 1 = 0$)
+and display math uses `$$…$$`;
+KaTeX renders both.
+Label display math with `{#eq-id}` to number it:
+
+```markdown
+$$ \mathcal{L}(\theta) = -\sum_i y_i \log \hat{y}_i $$ {#eq-loss}
+```
+
+$$ \mathcal{L}(\theta) = -\sum_i y_i \log \hat{y}_i $$ {#eq-loss}
+
+Reference it as `@eq-loss`: the objective in @eq-loss is standard
+cross-entropy.
+
+## Behavior and limits
+
+- Numbering restarts on every page, per kind
+  (Figure 1, Table 1, Equation 1, …).
+  Cross-page references show the target page's number and link to it.
+- An unresolved reference renders as `?@target`,
+  so broken references stand out while writing.
+- Docyard recognizes `@sec-` (sections) and `@lst-` (listings)
+  as reference syntax but does not number them,
+  so they render as unresolved.

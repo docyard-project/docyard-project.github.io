@@ -1,0 +1,61 @@
+---
+title: Citations
+description: Cite references with @key syntax and render bibliographies.
+navigation:
+  icon: i-lucide-quote
+---
+
+Cite works with Pandoc and Quarto syntax:
+`@key` inline, or several keys grouped in brackets.
+For example, the transformer @vaswani2017 is trained with Adam @kingma2015,
+and residual connections [@he2016; @vaswani2017] help deep networks train.
+
+```markdown
+The transformer @vaswani2017 is trained with Adam @kingma2015,
+and residual connections [@he2016; @vaswani2017] help deep networks train.
+```
+
+Each citation renders as a link
+to its entry in the bibliography below.
+Keys may contain hyphens and underscores (`@van-der-waals2020`).
+An `@` inside code (`@notakey`)
+or inside an email address (contact@example.com)
+stays literal.
+
+## Setting up the bibliography
+
+Put `references.bib` in your
+[`site.assets`](/docs/configuration#site) directory,
+which places it at `public/references.bib` in the site.
+Then render it with `::bibliography`
+(only the entries cited on the current page)
+or `::full-bibliography`
+(every entry, wherever it is cited).
+Place the bibliography at the bottom of the citing page, as on this page,
+or on a dedicated references page
+when citations span many pages.
+
+By default, a citation links to `#ref-<key>` on its own page,
+which resolves against the bibliography rendered there.
+When the bibliography lives on its own page,
+point every citation at it:
+
+```ts
+// app.config.ts
+export default defineAppConfig({
+  docyard: { bibliographyPath: "/references" },
+});
+```
+
+## Components
+
+The citation syntax expands to two MDC components,
+which you can also write directly:
+
+- `:docyard-cite{bib="vaswani2017"}` for an inline citation
+  (`bib="a b"` cites several keys),
+- and `::full-bibliography` for the full bibliography,
+  or `::bibliography` for only the entries cited on the current page.
+
+::bibliography
+::

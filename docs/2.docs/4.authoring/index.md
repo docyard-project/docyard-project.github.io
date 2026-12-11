@@ -1,0 +1,52 @@
+---
+title: Authoring
+description: The content syntax Docyard understands.
+navigation:
+  icon: i-lucide-pencil-line
+---
+
+Docyard pages are plain files in your content directory.
+Docyard reads four formats
+and passes all of them through the same pipeline.
+
+- **Markdown** (`.md`): [MDC-flavored Markdown](https://content.nuxt.com/docs/files/markdown):
+  GitHub-style Markdown plus component blocks (`::component` … `::`).
+- **Quarto** (`.qmd`): the same Markdown,
+  plus the Quarto/Pandoc syntax documented in this section.
+  Search, navigation, and tables of contents work for `.qmd` files
+  the same way as for `.md`.
+- **Markdoc** (`.mdoc` / `.markdoc`): templated Markdown with variables,
+  conditionals, loops, and typed tags evaluated at build time.
+  See [Markdoc](/docs/authoring/markdoc-syntax) for the full syntax.
+- **Jupyter notebooks** (`.ipynb`): Markdown and code cells with their saved outputs;
+  the code cells are not run.
+
+The Quarto syntax extensions work in both `.md` and `.qmd` files:
+
+- [Quarto files](/docs/authoring/quarto): `.qmd` ingestion and frontmatter;
+- [Citations](/docs/authoring/citations): `@key`, grouped `[@a; @b]`, and bibliographies;
+- [Callouts](/docs/authoring/callouts): `::: {.callout-note}` admonitions;
+- and [Cross-references](/docs/authoring/cross-references): numbered figures,
+  tables, and equations with `@fig-`/`@tbl-`/`@eq-` references, plus math.
+
+Cross-references resolve across pages.
+This sentence links to @fig-pipeline,
+which lives on the [cross-references page](/docs/authoring/cross-references).
+
+## Pages and navigation
+
+- Every content file (`.md`, `.qmd`, `.mdoc`, `.ipynb`) becomes a page;
+  directories become sidebar sections.
+- Numeric filename prefixes (`1.`, `2.`, …) set the order
+  and are stripped from URLs (`docs/1.intro.md` → `/docs/intro`).
+- An `index.md` in a directory is that section's landing page.
+- Frontmatter `title` and `description` drive navigation, SEO, and search.
+
+## Code execution
+
+Docyard renders Quarto syntax natively, without the Quarto binary,
+so it shows Python, R, and Julia code cells as code blocks
+without running them.
+For live cell output,
+render those files with `quarto render` before the Docyard build
+(for example, in `hooks.before_build`).

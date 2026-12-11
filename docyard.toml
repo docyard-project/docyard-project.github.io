@@ -1,0 +1,16 @@
+# The Docyard documentation site, published at https://docyard-project.github.io/.
+# Build it with `docyard build`, edit it with `docyard dev`.
+
+[site]
+title = "Docyard"
+description = "A tool that builds documentation websites from Markdown and Quarto files."
+url = "https://docyard-project.github.io"
+repo = "https://github.com/docyard-project/docyard"
+assets = "public"
+components = "components"
+favicon = "/brand/favicon.svg"
+logo = { light = "/brand/logo/docyard-lockup.svg", dark = "/brand/logo/docyard-lockup-dark.svg", alt = "Docyard" }
+
+[legal.license]
+software = "Apache-2.0"
+documentation = "CC-BY-4.0"

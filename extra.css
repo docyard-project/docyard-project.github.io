@@ -1,0 +1,35 @@
+/* Docyard's own colors on top of the pontoon preset: the deep green of the
+ * Docyard mark for every accent, and the slate of the neutral favicon for
+ * code blocks. */
+:root {
+  --pt-accent: #1d6b57;
+  --pt-accent-text: #1d6b57;
+  --pt-accent-strong: #124636;
+  --pt-on-accent: #ffffff;
+
+  --pt-hero: linear-gradient(135deg, #e4f1ec 0%, #e9eef1 55%, #eceff4 100%);
+  --pt-hero-border: #cfe0da;
+
+  --pt-code-card: #3d4652;
+  --pt-code-border: #3d4652;
+  --pt-code-bar: #333b46;
+  --pt-code-bar-fg: #cdd6e0;
+  --pt-code-fg: #f1f3f5;
+  --pt-code-gutter: #9aa6b4;
+  --pt-code-hover: #4a5462;
+}
+
+.dark {
+  --pt-accent: #3fa687;
+  --pt-accent-text: #5fc9a8;
+  --pt-accent-strong: #9adfc8;
+  --pt-on-accent: #06100d;
+
+  --pt-hero: linear-gradient(135deg, #10241f 0%, #151d24 55%, #181c26 100%);
+  --pt-hero-border: #213530;
+
+  --pt-code-card: #262c34;
+  --pt-code-border: #353d48;
+  --pt-code-bar: #1f242b;
+  --pt-code-hover: #333b46;
+}

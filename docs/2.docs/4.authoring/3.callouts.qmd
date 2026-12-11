@@ -1,0 +1,71 @@
+---
+title: Callouts
+description: Admonition blocks in Quarto syntax.
+navigation:
+  icon: i-lucide-info
+---
+
+Quarto callout blocks render as themed admonitions
+in both `.md` and `.qmd` files.
+Docyard supports five types:
+
+::: {.callout-note}
+`note`: supplementary information.
+:::
+
+::: {.callout-tip}
+`tip`: a helpful suggestion.
+:::
+
+::: {.callout-warning}
+`warning`: something that may surprise you.
+:::
+
+::: {.callout-important}
+`important`: do not skip this.
+:::
+
+::: {.callout-caution}
+`caution`: risk of breakage or data loss.
+:::
+
+```markdown
+::: {.callout-note}
+`note`: supplementary information.
+:::
+```
+
+## Titles
+
+Without a title, a callout uses its capitalized type as the heading.
+Set a custom title with `title=`:
+
+::: {.callout-tip title="Pro tip"}
+Custom titles read better than bare types.
+:::
+
+```markdown
+::: {.callout-tip title="Pro tip"}
+Custom titles read better than bare types.
+:::
+```
+
+## Collapsible callouts
+
+Add `collapse="true"` (starts collapsed)
+or `collapse="false"` (starts expanded, but can collapse):
+
+::: {.callout-note title="Show the details" collapse="true"}
+This body is hidden until expanded.
+Markdown inside, such as `code` and **emphasis**, renders normally.
+:::
+
+```markdown
+::: {.callout-note title="Show the details" collapse="true"}
+This body is hidden until expanded.
+:::
+```
+
+::: {.callout-warning title="Limitations"}
+A callout cannot contain another callout.
+:::

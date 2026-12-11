@@ -1,0 +1,9 @@
+.docyard/
+dist/
+node_modules/
+.nuxt/
+.output/
+.data/
+
+# Notebook (.ipynb) image outputs extracted at build time
+public/_nb/
