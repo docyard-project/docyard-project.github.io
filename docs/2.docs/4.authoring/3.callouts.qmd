@@ -1,12 +1,14 @@
 ---
 title: Callouts
-description: Admonition blocks in Quarto syntax.
+description: Admonition blocks in Quarto, GitHub, and Obsidian syntax.
 navigation:
   icon: i-lucide-info
 ---
 
 Quarto callout blocks render as themed admonitions
-in both `.md` and `.qmd` files.
+in `.md`, `.qmd`, and notebook files.
+So do the alert blockquotes of GitHub and Obsidian
+(see [Alerts](#alerts)).
 Docyard supports five types:
 
 ::: {.callout-note}
@@ -65,6 +67,42 @@ Markdown inside, such as `code` and **emphasis**, renders normally.
 This body is hidden until expanded.
 :::
 ```
+
+## Alerts
+
+The alert blockquotes of GitHub
+render as the same callouts,
+so a README's notes keep their look on the site.
+The marker names one of the five types, in any letter case,
+and opens the blockquote:
+
+> [!WARNING]
+> Rebuild the site after changing the syntax theme.
+
+```markdown
+> [!WARNING]
+> Rebuild the site after changing the syntax theme.
+```
+
+The Obsidian form adds a title after the marker,
+and `-` or `+` to fold the callout,
+like `collapse="true"` and `collapse="false"`:
+
+> [!tip]- Show the shortcut
+> Run `docyard dev` to preview changes as you save them.
+
+```markdown
+> [!tip]- Show the shortcut
+> Run `docyard dev` to preview changes as you save them.
+```
+
+Obsidian types without a style of their own
+take the style of the nearest of the five
+and keep their name as the title:
+`danger`, `error`, `bug`, `failure`, and `missing` look like `caution`;
+`success`, `check`, `done`, and `hint` look like `tip`;
+`attention` looks like `warning`;
+any other type looks like `note`.
 
 ::: {.callout-warning title="Limitations"}
 A callout cannot contain another callout.

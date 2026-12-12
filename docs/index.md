@@ -2,7 +2,7 @@
 title: Docyard
 description: A tool that builds documentation websites from Markdown and Quarto files.
 hero:
-  variant: centered
+  variant: standard
   background: network
   lead: Docyard builds a documentation website from Markdown and Quarto files and one configuration file, docyard.toml. It also extracts API reference pages from source code.
   specs:
