@@ -1,95 +1,46 @@
 <script setup lang="ts">
 /**
- * A card per built-in design preset, with a preview in light and dark mode.
+ * A card per built-in design preset, with a preview in light and dark mode,
+ * linking to the preset's page.
  *
- * The preview images in public/theme-previews/ are copies of the demo's
- * preset previews, updated by hand when a preset's look changes.
+ * The presets are the pages of the themes section: each page's title and
+ * description name and describe its preset, and its path ends in the
+ * preset's name. The preview images in public/theme-previews/ are copies of
+ * the demo's preset previews, updated by hand when a preset's look changes.
  */
 import { joinURL } from "ufo";
 
-const THEMES = [
-  {
-    name: "almanac",
-    label: "Almanac",
-    summary:
-      "A flat, dense page with square corners, underlined links, and one deep blue.",
-  },
-  {
-    name: "beacon",
-    label: "Beacon",
-    summary:
-      "Dark mode first, with compact type, dense rows, and one purple accent.",
-  },
-  {
-    name: "buoy",
-    label: "Buoy",
-    summary:
-      "Warm paper, rounded ink frames, flat offset shadows, and one honey-yellow accent.",
-  },
-  {
-    name: "chart",
-    label: "Chart",
-    summary: "A technical sheet on a grid-paper ground.",
-  },
-  {
-    name: "drydock",
-    label: "Drydock",
-    summary: "Each page set as a drawing sheet on a hatched ground.",
-  },
-  {
-    name: "horizon",
-    label: "Horizon",
-    summary:
-      "Near monochrome, with weight and space alone setting the hierarchy.",
-  },
-  {
-    name: "logbook",
-    label: "Logbook",
-    summary:
-      "Serif running text for long reading, sans-serif chrome, and emerald accents.",
-  },
-  {
-    name: "pontoon",
-    label: "Pontoon",
-    summary:
-      "Cards on a light gray canvas, with dark teal code blocks. The default.",
-  },
-  {
-    name: "semaphore",
-    label: "Semaphore",
-    summary:
-      "Modeled on a code editor, with JetBrains Mono, a violet accent, and warm stone tones.",
-  },
-  {
-    name: "sextant",
-    label: "Sextant",
-    summary:
-      "A dense three-column layout with section tabs and one indigo accent.",
-  },
-  {
-    name: "skiff",
-    label: "Skiff",
-    summary: "Large type, large corner radii, and a centered reading column.",
-  },
-];
-
 const baseURL = useRuntimeConfig().app.baseURL;
-const cards = THEMES.map((t) => ({
-  ...t,
-  light: joinURL(baseURL, `theme-previews/${t.name}-light.png`),
-  dark: joinURL(baseURL, `theme-previews/${t.name}-dark.png`),
-}));
+
+const { data: presets } = await useAsyncData("theme-presets", () =>
+  queryCollection("content")
+    .where("path", "LIKE", "/themes/%")
+    .select("path", "title", "description")
+    .order("path", "ASC")
+    .all(),
+);
+
+const cards = computed(() =>
+  (presets.value ?? []).map((p) => {
+    const name = p.path.split("/").pop()!;
+    return {
+      ...p,
+      light: joinURL(baseURL, `theme-previews/${name}-light.png`),
+      dark: joinURL(baseURL, `theme-previews/${name}-dark.png`),
+    };
+  }),
+);
 </script>
 
 <template>
   <ul class="theme-grid not-prose">
-    <li v-for="t in cards" :key="t.name">
-      <div class="theme-card">
+    <li v-for="t in cards" :key="t.path">
+      <NuxtLink :to="t.path" class="theme-card">
         <span class="theme-card-image">
           <img
             class="theme-light"
             :src="t.light"
-            :alt="`${t.label} theme preview`"
+            :alt="`${t.title} theme preview`"
             width="1280"
             height="720"
             loading="lazy"
@@ -98,16 +49,16 @@ const cards = THEMES.map((t) => ({
           <img
             class="theme-dark"
             :src="t.dark"
-            :alt="`${t.label} theme preview`"
+            :alt="`${t.title} theme preview`"
             width="1280"
             height="720"
             loading="lazy"
             decoding="async"
           />
         </span>
-        <span class="theme-card-name">{{ t.label }}</span>
-        <span class="theme-card-summary">{{ t.summary }}</span>
-      </div>
+        <span class="theme-card-name">{{ t.title }}</span>
+        <span class="theme-card-summary">{{ t.description }}</span>
+      </NuxtLink>
     </li>
   </ul>
 </template>
@@ -133,6 +84,8 @@ const cards = THEMES.map((t) => ({
 }
 .theme-card {
   display: flex;
+  text-decoration: none;
+  transition: border-color 0.15s;
   flex-direction: column;
   gap: 0.25rem;
   height: 100%;
@@ -141,6 +94,10 @@ const cards = THEMES.map((t) => ({
   border-radius: 0.75rem;
   background-color: #ffffff;
   color: #171717;
+}
+.theme-card:hover,
+.theme-card:focus-visible {
+  border-color: #a3a3a3;
 }
 .theme-card-image {
   display: block;

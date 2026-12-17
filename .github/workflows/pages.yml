@@ -7,15 +7,56 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: docs
   cancel-in-progress: true
 
+# The Docyard release that builds the site and the sample of each preset.
+env:
+  DOCYARD_VERSION: 1.0.7
+
 jobs:
+  # The presets are the pages of the themes section, one per preset.
+  presets:
+    runs-on: ubuntu-latest
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: |
+          names=$(find docs/3.themes -name '*.md' ! -name index.md -exec basename {} .md \; | sort | jq -Rsc 'split("\n") | map(select(. != ""))')
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+
+  # Each preset's sample site, built for the address it is served at,
+  # below the preset's page.
+  sample:
+    needs: presets
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        preset: ${{ fromJSON(needs.presets.outputs.names) }}
+    steps:
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: bun add --global "docyard@$DOCYARD_VERSION"
+      - working-directory: ${{ runner.temp }}
+        run: >-
+          docyard design preview "${{ matrix.preset }}" --sample --check
+          --url "https://docyard-project.github.io/themes/${{ matrix.preset }}/specimen/"
+          --output "$RUNNER_TEMP/sample"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sample-${{ matrix.preset }}
+          path: ${{ runner.temp }}/sample
+          retention-days: 1
+
   build:
+    needs: sample
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -24,8 +65,20 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: bun add --global docyard@1.0.2
+      - run: bun add --global "docyard@$DOCYARD_VERSION"
       - run: docyard build
+      # After the build, so the samples stay out of the site's search index.
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: sample-*
+          path: ${{ runner.temp }}/samples
+      - name: Put each sample below its preset's page
+        run: |
+          for dir in "$RUNNER_TEMP"/samples/sample-*; do
+            preset=${dir##*/sample-}
+            mkdir -p "dist/themes/$preset"
+            cp -R "$dir" "dist/themes/$preset/specimen"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -33,6 +86,9 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

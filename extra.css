@@ -33,3 +33,16 @@
   --pt-code-bar: #1f242b;
   --pt-code-hover: #333b46;
 }
+
+/* A preset's page (docs/3.themes/<name>.md) gives its sample the whole
+ * width of the content card: the reading column grows to the card, and the
+ * rail, empty on a page without headings, takes no room. */
+.theme-preset-page {
+  --pt-col: 100%;
+  --dy-column-max: 100%;
+  --dy-toc-width: 0px;
+  --dy-rail-gap: 0px;
+}
+.theme-preset-page .dy-toc--empty {
+  display: none;
+}
