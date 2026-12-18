@@ -12,10 +12,6 @@ favicon = "/brand/favicon.svg"
 # The lockup already holds the name, so the header shows no title beside it.
 logo = { light = "/brand/logo/docyard-lockup.svg", dark = "/brand/logo/docyard-lockup-dark.svg", alt = "Docyard", text = false }
 
-[legal.license]
-software = "Apache-2.0"
-documentation = "CC-BY-4.0"
-
 # Each preset's sample is a static site of its own, copied below the preset's
 # page after the build (see the Pages workflow); the build leaves it alone.
 [render.route_rules."/themes/*/specimen/**"]
