@@ -41,6 +41,11 @@ which lives on the [cross-references page](/docs/authoring/cross-references).
   and are stripped from URLs (`docs/1.intro.md` → `/docs/intro`).
 - An `index.md` in a directory is that section's landing page.
 - Frontmatter `title` and `description` drive navigation, SEO, and search.
+- `unlisted: true` in a page's frontmatter adds a robots `noindex` tag,
+  which asks search engines to leave the page out of their results,
+  and leaves the page out of `sitemap.xml`.
+  The page stays in the navigation;
+  `navigation: false` leaves it out of the sidebar as well.
 
 ## Code execution
 
