@@ -52,8 +52,9 @@ Every page is also published as Markdown at its address plus `.md`.
 `llms: false` leaves it out of `llms.txt` and `llms-full.txt`,
 and `page_actions: false` hides the row of page actions.
 An unlisted page (`unlisted: true`) has no Markdown and is left out of the LLM files;
-`markdown: true` gives it its Markdown,
-and `llms: true` puts it in the LLM files.
+`llms: true` puts it in the LLM files,
+where `llms.txt` links its HTML address.
+`markdown: true` on an unlisted page fails the build.
 A notebook sets the same keys in its metadata, as `"docyard": { "markdown": false }`.
 
 ## Code execution
