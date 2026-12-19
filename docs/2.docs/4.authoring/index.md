@@ -47,6 +47,14 @@ which lives on the [cross-references page](/docs/authoring/cross-references).
   The page stays in the navigation;
   `navigation: false` leaves it out of the sidebar as well.
 
+Every page is also published as Markdown at its address plus `.md`.
+`markdown: false` in a page's front matter leaves it out,
+`llms: false` leaves it out of `llms.txt` and `llms-full.txt`,
+and `page_actions: false` hides the row of page actions.
+An unlisted page (`unlisted: true`) has no Markdown and is left out of the LLM files
+unless it also sets `markdown: true` or `llms: true`.
+A notebook sets the same keys in its metadata, as `"docyard": { "markdown": false }`.
+
 ## Code execution
 
 Docyard renders Quarto syntax natively, without the Quarto binary,

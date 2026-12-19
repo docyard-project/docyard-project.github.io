@@ -3,6 +3,7 @@ title: Themes
 description: The eleven built-in design presets, each with a sample site to try.
 navigation:
   icon: i-lucide-palette
+markdown: false
 ---
 
 Docyard includes eleven design presets.

@@ -31,7 +31,7 @@ features:
   - name: Full-text search
     description: Search through Nuxt Content, Pagefind, or Algolia DocSearch.
   - name: Machine-readable output
-    description: The build writes llms.txt and the API reference as structured JSON.
+    description: The build writes llms.txt, every page as Markdown, and the API reference as structured JSON.
 ---
 
 ## Quick start
