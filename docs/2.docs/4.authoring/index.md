@@ -57,6 +57,23 @@ where `llms.txt` links its HTML address.
 `markdown: true` on an unlisted page fails the build.
 A notebook sets the same keys in its metadata, as `"docyard": { "markdown": false }`.
 
+## Links
+
+An address that starts with `/` is a page or a file of the site.
+It leaves out the path the site is published under,
+which Docyard adds from `site.url`,
+so `/docs/cli` on a site at `https://example.org/demo` leads to `/demo/docs/cli`.
+A file in `site.assets` is linked the same way, by its path in that directory:
+
+```md
+[Installation](/get-started/installation)
+[The bibliography](/references.bib)
+[The slides, in a new tab](/slides.pdf){target="_blank"}
+```
+
+A button or a front matter link marked `external: true` keeps its address as written,
+for another site on the same host.
+
 ## Code execution
 
 Docyard renders Quarto syntax natively, without the Quarto binary,
