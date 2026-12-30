@@ -65,3 +65,6 @@ docyard build    # write the site to dist/
 ::
 
 Continue with the [Getting Started guide](/getting-started).
+
+::google-site-verification
+::
